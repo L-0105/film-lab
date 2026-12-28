@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/deploy.yml'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -18,15 +18,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch tool page
         run: |
+          curl -fL "https://muse.ai/files/1498017510068180/1693818365770513/pdd3wc4b2ffbgmwa3ci329rr/index.html" -o index.html
+          ls -lh index.html
           mkdir -p _site
-          curl -fL "https://muse.ai/files/1498017510068180/4575483926098363/xuk05mhpkqd79wbk6k3gd3cg/index.html" -o _site/index.html
-          ls -lh _site/index.html
+          cp index.html _site/index.html
+      - name: Save copy in repo for mirror links
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Update film lab page"
+          git push
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

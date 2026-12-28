@@ -21,7 +21,7 @@ jobs:
       - name: Fetch tool page
         run: |
           mkdir -p _site
-          curl -fL "https://muse.ai/files/1498017510068180/29759766756976398/k5jq2plgjnteqwwdx8loqdpx/index.html" -o _site/index.html
+          curl -fL "https://muse.ai/files/1498017510068180/4575483926098363/xuk05mhpkqd79wbk6k3gd3cg/index.html" -o _site/index.html
           ls -lh _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5

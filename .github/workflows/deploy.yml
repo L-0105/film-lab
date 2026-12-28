@@ -1,0 +1,36 @@
+name: Deploy Film Lab
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/deploy.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch tool page
+        run: |
+          mkdir -p _site
+          curl -fL "https://muse.ai/files/1498017510068180/29759766756976398/k5jq2plgjnteqwwdx8loqdpx/index.html" -o _site/index.html
+          ls -lh _site/index.html
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
